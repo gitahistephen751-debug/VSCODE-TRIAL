@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Profile</title>
+<style>
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* Profile Card */
+.profile-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 550px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.25);
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Profile Picture Upload */
+.avatar-container {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 20px;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.1);
+}
+
+/* Upload Icon */
+.upload-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #ff758c;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 2px solid #fff;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.upload-icon:hover {
+  background: #ff5a7d;
+  transform: scale(1.1);
+}
+
+.upload-icon input {
+  display: none;
+}
+
+/* Name & Username */
+.profile-name {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.profile-username {
+  font-size: 16px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 20px;
+}
+
+/* Stats Section */
+.profile-stats {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.2);
+  padding: 15px 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.stat p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* About Section */
+.profile-about {
+  text-align: left;
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+.profile-about h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #fff;
+  border-left: 4px solid #ff758c;
+  padding-left: 10px;
+}
+
+.profile-about p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+}
+
+/* Account Info Section */
+.account-info {
+  text-align: left;
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+.account-info h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #fff;
+  border-left: 4px solid #ffb347;
+  padding-left: 10px;
+}
+
+.account-info p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 5px;
+}
+
+/* Buttons */
+.profile-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  margin: 5px 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.edit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+.logout-btn {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.35);
+  transform: translateY(-3px);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(-20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .profile-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="profile-card">
+
+  <!-- Avatar Upload -->
+  <div class="avatar-container">
+    <img src="https://via.placeholder.com/130" alt="User Avatar" class="profile-avatar" id="profileImage">
+    <label class="upload-icon">
+      <input type="file" accept="image/*" id="uploadInput">
+      &#x1F4F7;
+    </label>
+  </div>
+
+  <!-- Name & Username -->
+  <div class="profile-name" contenteditable="true">Jane Doe</div>
+  <div class="profile-username">@janedoe</div>
+
+  <!-- Stats -->
+  <div class="profile-stats">
+    <div class="stat">
+      <h4>150</h4>
+      <p>Orders</p>
+    </div>
+    <div class="stat">
+      <h4>3.8k</h4>
+      <p>Followers</p>
+    </div>
+    <div class="stat">
+      <h4>25</h4>
+      <p>Reviews</p>
+    </div>
+  </div>
+
+  <!-- About Me -->
+  <div class="profile-about">
+    <h3>About Me</h3>
+    <p contenteditable="true">Hello! I’m Jane, a passionate shopper and reviewer. I love sharing my experiences and connecting with other users on our platform.</p>
+  </div>
+
+  <!-- Account Info -->
+  <div class="account-info">
+    <h3>Account Details</h3>
+    <p><strong>Email:</strong> jane.doe@example.com</p>
+    <p><strong>Joined:</strong> January 2023</p>
+    <p><strong>Membership:</strong> Premium</p>
+  </div>
+
+  <!-- Action Buttons -->
+  <a href="#" class="profile-btn edit-btn">Edit Profile</a>
+  <a href="#" class="profile-btn logout-btn">Logout</a>
+</div>
+
+<script>
+  // Profile image preview on upload
+  const uploadInput = document.getElementById('uploadInput');
+  const profileImage = document.getElementById('profileImage');
+
+  uploadInput.addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        profileImage.src = e.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+
+</body>
+</html>

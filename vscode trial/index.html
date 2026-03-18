@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneaker Store</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+Free Delivery For orders above 10,500/=.
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+
+<!-- Logo -->
+<div class="logo" onclick="location.href='index.html'">
+<span class="good">Good</span>
+<span class="life">life</span>
+<div class="sub-text">Sneaker Store</div>
+</div>
+
+<!-- Top Navigation Icons -->
+<div class="icons">
+<div class="icon cart">
+<i class="fa-solid fa-basket-shopping"></i>
+<span class="cart-count" id="cart-count">0</span>
+</div>
+<div class="icon">
+<i class="fa-regular fa-user"></i>
+</div>
+<div class="icon">
+<i class="fa-solid fa-box"></i>
+</div>
+<div class="icon">
+<i class="fa-solid fa-tags"></i>
+</div>
+<div class="icon" id="filter-icon">
+<i class="fa-solid fa-filter"></i>
+</div>
+</div>
+
+</header>
+
+<!-- Search Section -->
+<div class="search-section">
+<input type="text" placeholder="Search products..." id="search-input">
+<button id="search-button">Search</button>
+</div>
+
+
+<!-- Brand Buttons -->
+<nav class="top-navigations">
+<a href="timberland.html" class="btn">Timberland</a>
+<a href="clarks.html" class="btn">Clarks</a>
+<a href="jordan.html" class="btn">Air Jordan</a>
+<a href="airmax.html" class="btn">Air Max</a>
+<a href="newbalance.html" class="btn">New Balance</a>
+<a href="vans.html" class="btn">Vans</a>
+<a href="about.html" class="btn">About</a>
+</nav>
+
+<!-- Welcome Message -->
+<section class="welcoming-note">
+<p>
+Welcome to our sneaker store 👟. Browse our curated collection of Timberland, Clarks,
+Air Jordan, Air Max, and New Balance shoes. Whether you're looking for style,
+comfort, or performance, we've got something for you.
+</p>
+</section>
+
+<!-- Product Catalog -->
+<section class="catalog" id="catalog">
+
+<div class="card">
+<img src="timberland/stma41qn-profile.main-350x350-t.jpg" alt="Timberland">
+<h6>Timberland</h6>
+<p class="price">KES 5,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="timberland/Mens-Timberland-Authentic-Mid-LaceUp-Boot-TBL-ALT4.png" alt="Timberland Boot">
+<h6>Timberland Mid Boot</h6>
+<p class="price">KES 5,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="clarks/clarks-leather-wallabees-navy.jpg" alt="Clarks">
+<h6>Clarks Wallabees Navy</h6>
+<p class="price">KES 5,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="clarks/clarks-leather-wallabees-black.jpg" alt="Clarks">
+<h6>Clarks Wallabees Black</h6>
+<p class="price">KES 3,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="photos/air-jordan-5-university-blue-black-dv1310-401-5.webp" alt="Air Jordan 5">
+<h6>Air Jordan 5</h6>
+<p class="price">KES 3,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="photos/air-jordan-9-retro-blue_mVaMsZ.webp" alt="Air Jordan 9">
+<h6>Air Jordan 9</h6>
+<p class="price">KES 50,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="photos/0a02641c74561c54f0a3e8b9273cf92c4a039aef-1980x1320.jpg" alt="Air Jordan 10">
+<h6>Air Jordan 10</h6>
+<p class="price">KES 6,500</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="Airmax/Nike-Air-Max-VaporMax-Plus.jpg" alt="Airmax">
+<h6>Air Max VaporMax</h6>
+<p class="price">KES 6,500</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="Airmax/air-max-97-black.webp" alt="Airmax">
+<h6>Air Max 97</h6>
+<p class="price">KES 3,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="newbalance/new-balance-530.webp" alt="New Balance">
+<h6>New Balance 530</h6>
+<p class="price">KES 5,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="newbalance/41z2C6GVfpL._AC_.jpg" alt="New Balance">
+<h6>New Balance</h6>
+<p class="price">KES 5,000</p>
+<button class="add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+</div>
+
+</section>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+<div class="bottom-left">
+<a href="contact.html" class="add-cart">Contact Us</a>
+<a href="shipping.html" class="add-cart">Shipping Info</a>
+<a href="return.html" class="add-cart">Return Policy</a>
+<a href="aboutus.html" class="add-cart">About Us</a>
+</div>
+<div class="bottom-right">
+<a href="index.html"><i class="fa-solid fa-house"></i>home</a>
+<a href="#"><i class="fa-solid fa-layer-group"></i>categories</a>
+<a href="#"><i class="fa-solid fa-basket-shopping"></i>cart</a>
+<a href="#"><i class="fa-solid fa-box"></i>orders</a>
+<a href="#"><i class="fa-regular fa-user"></i>profile</a>
+</div>
+</nav>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>

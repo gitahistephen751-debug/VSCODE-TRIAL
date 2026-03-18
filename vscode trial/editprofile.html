@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile</title>
+<style>
+/* Base */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+/* Form Container */
+.edit-profile-form {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  color: #fff;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Headings */
+.edit-profile-form h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* Avatar Upload */
+.avatar-container {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 25px;
+}
+
+.avatar-container img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  object-fit: cover;
+}
+
+.upload-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #ff758c;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 2px solid #fff;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.upload-icon:hover {
+  background: #ff5a7d;
+  transform: scale(1.1);
+}
+
+.upload-icon input {
+  display: none;
+}
+
+/* Form Fields */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.form-group input, 
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 14px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+  background: rgba(255,255,255,0.35);
+  transform: scale(1.02);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: #fff;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.btn-save:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+.btn-cancel {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-cancel:hover {
+  background: rgba(255,255,255,0.35);
+  transform: translateY(-3px);
+}
+
+/* Error Messages */
+.error-message {
+  color: #ff5a5f;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(-20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .avatar-container {
+    width: 100px;
+    height: 100px;
+  }
+}
+</style>
+</head>
+<body>
+
+<form class="edit-profile-form" id="profileForm">
+  <h2>Edit Profile</h2>
+
+  <!-- Avatar Upload -->
+  <div class="avatar-container">
+    <img src="https://via.placeholder.com/130" id="profileImage" alt="Profile Picture">
+    <label class="upload-icon">
+      <input type="file" accept="image/*" id="uploadInput">
+      &#x1F4F7;
+    </label>
+  </div>
+
+  <!-- Full Name -->
+  <div class="form-group">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="John Doe" required>
+    <div class="error-message" id="nameError"></div>
+  </div>
+
+  <!-- Username -->
+  <div class="form-group">
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="@johndoe" required>
+    <div class="error-message" id="usernameError"></div>
+  </div>
+
+  <!-- Email -->
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="john@example.com" required>
+    <div class="error-message" id="emailError"></div>
+  </div>
+
+  <!-- Phone -->
+  <div class="form-group">
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" placeholder="+1 123 456 7890">
+  </div>
+
+  <!-- Address -->
+  <div class="form-group">
+    <label for="address">Address</label>
+    <textarea id="address" rows="3" placeholder="123 Main St, City, Country"></textarea>
+  </div>
+
+  <!-- Password -->
+  <div class="form-group">
+    <label for="password">New Password</label>
+    <input type="password" id="password" placeholder="********">
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="form-group">
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword" placeholder="********">
+    <div class="error-message" id="passwordError"></div>
+  </div>
+
+  <!-- Buttons -->
+  <button type="submit" class="btn btn-save">Save Changes</button>
+  <button type="button" class="btn btn-cancel" onclick="resetForm()">Cancel</button>
+</form>
+
+<script>
+  // Profile Image Upload Preview
+  const uploadInput = document.getElementById('uploadInput');
+  const profileImage = document.getElementById('profileImage');
+
+  uploadInput.addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        profileImage.src = e.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Form Validation
+  const form = document.getElementById('profileForm');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Clear previous errors
+    document.getElementById('nameError').textContent = '';
+    document.getElementById('usernameError').textContent = '';
+    document.getElementById('emailError').textContent = '';
+    document.getElementById('passwordError').textContent = '';
+
+    let valid = true;
+
+    const name = document.getElementById('fullName').value.trim();
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (name === '') {
+      document.getElementById('nameError').textContent = 'Full Name is required.';
+      valid = false;
+    }
+    if (username === '') {
+      document.getElementById('usernameError').textContent = 'Username is required.';
+      valid = false;
+    }
+    if (email === '') {
+      document.getElementById('emailError').textContent = 'Email is required.';
+      valid = false;
+    } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+      document.getElementById('emailError').textContent = 'Email format is invalid.';
+      valid = false;
+    }
+    if (password !== '' && password !== confirmPassword) {
+      document.getElementById('passwordError').textContent = 'Passwords do not match.';
+      valid = false;
+    }
+
+    if (valid) {
+      alert('Profile updated successfully!');
+      form.reset();
+      profileImage.src = 'https://via.placeholder.com/130';
+    }
+  });
+
+  // Cancel button resets form
+  function resetForm() {
+    form.reset();
+    profileImage.src = 'https://via.placeholder.com/130';
+  }
+</script>
+</body>
+</html>
